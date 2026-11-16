@@ -1,0 +1,158 @@
+# Written by the open-source factory (npm run review / verify): never part of a PR.
+name: factory-checks
+on:
+  push:
+    branches: ['factory-checks/**']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      FC_BASE: 9b3f7e833a419a403d139a54d78147d3161d87a6
+      FC_BASE_BRANCH: "main"
+      FC_BODY: "IyMjIERlc2NyaXB0aW9uIG9mIHRoZSBjaGFuZ2UKCkFkZHMgYHNlcnZpY2VXZWIuc2Vzc2lvbkFmZmluaXR5YCBhbmQgYHNlcnZpY2VXZWIuc2Vzc2lvbkFmZmluaXR5Q29uZmlnYC4gVGhleSBhcmUgcGFzc2VkIHRvIGBzcGVjLnNlc3Npb25BZmZpbml0eWAgYW5kIGBzcGVjLnNlc3Npb25BZmZpbml0eUNvbmZpZ2Agb2YgdGhlIHdlYiBTZXJ2aWNlLCBhbmQgb2YgdGhlIHNlcGFyYXRlIGAtd2ViLWlwdjZgIFNlcnZpY2Ugd2hlbiBgZHVhbFN0YWNrLnNwbGl0TG9hZEJhbGFuY2VyYCBpcyBvbi4gQm90aCBhcmUgZW1wdHkgYnkgZGVmYXVsdCwgc28gdGhlIHJlbmRlcmVkIG1hbmlmZXN0cyBkb24ndCBjaGFuZ2UgZm9yIGV4aXN0aW5nIHNldHVwcy4KCmBgYHlhbWwKc2VydmljZVdlYjoKICBzZXNzaW9uQWZmaW5pdHk6IENsaWVudElQCiAgc2Vzc2lvbkFmZmluaXR5Q29uZmlnOgogICAgY2xpZW50SVA6CiAgICAgIHRpbWVvdXRTZWNvbmRzOiAzNjAwCmBgYAoKIyMjIEJlbmVmaXRzCgpXaXRoIGByZXBsaWNhQ291bnRgIGdyZWF0ZXIgdGhhbiAxIHRoZSB3ZWIgU2VydmljZSBzZW5kcyByZXF1ZXN0cyB0byBkaWZmZXJlbnQgcG9kcywgYW5kIGVhY2ggcG9kIGtlZXBzIGl0cyBvd24gc2Vzc2lvbnMsIHNvIHlvdSBnZXQgbG9nZ2VkIG91dCBvZiB0aGUgYWRtaW4gaW50ZXJmYWNlIGFsbCB0aGUgdGltZS4gV2l0aCBgc2Vzc2lvbkFmZmluaXR5OiBDbGllbnRJUGAgYSBjbGllbnQgc3RheXMgb24gb25lIHBvZCwgYW5kIHRoZXJlIGlzIG5vIG5lZWQgdG8gcGF0Y2ggdGhlIFNlcnZpY2UgYWZ0ZXIgYGhlbG0gaW5zdGFsbC91cGdyYWRlYCBhbnltb3JlLgoKIyMjIFBvc3NpYmxlIGRyYXdiYWNrcwoKTm9uZSB0aGF0IEkga25vdyBvZi4gVGhlIGNoYXJ0IGRvZXNuJ3QgY2hlY2sgdGhlIHZhbHVlczogYHNlc3Npb25BZmZpbml0eUNvbmZpZ2Agd2l0aG91dCBgc2Vzc2lvbkFmZmluaXR5OiBDbGllbnRJUGAgaXMgcmVqZWN0ZWQgYnkgdGhlIEt1YmVybmV0ZXMgQVBJLCBhcyB0aGUgdmFsdWUgZGVzY3JpcHRpb24gc2F5cy4KCiMjIyBBcHBsaWNhYmxlIGlzc3VlcwoKLSBmaXhlcyAjMzg2CgojIyMgQWRkaXRpb25hbCBpbmZvcm1hdGlvbgoKVGVzdGVkOiBhZGRlZCB0aHJlZSBjYXNlcyB0byBgY2hhcnRzL3BpaG9sZS90ZXN0cy93ZWJfdGVzdC55YW1sYCAoZGVmYXVsdCBvZmYsIGJvdGggdmFsdWVzIHNldCwgdGhlIHNwbGl0IElQdjYgU2VydmljZSkuIGBtYWtlIHVuaXR0ZXN0YCwgYG1ha2UgbGludC1tYW5pZmVzdHNgIGFuZCB0aGUga3ViZWNvbmZvcm0gY29tbWFuZCBmcm9tIENPTlRSSUJVVElORyBwYXNzLiBJIGNvdWxkbid0IHJ1biBgY3QgbGludGAgbG9jYWxseSAobm8gYHlhbWxsaW50YCBvbiBteSBtYWNoaW5lKSwgc28gdGhhdCBvbmUgaXMgbGVmdCB0byBDSS4KCiMjIyBDaGVja2xpc3QKCi0gW3hdIFZhcmlhYmxlcyBhcmUgZG9jdW1lbnRlZCBpbiB0aGUgdmFsdWVzLnlhbWwgdGhleSB3aWxsIGJlIGF1dG9tYXRpY2FsbHkgYWRkZWQgdG8gUkVBRE1FLm1kIGR1cmluZyBkZXBsb3ltZW50Ci0gW3hdIE5ldyBvciBjaGFuZ2VkIHZhbHVlcyBhcmUgY292ZXJlZCBieSBhIHRlc3QgaW4gYGNoYXJ0cy9waWhvbGUvdGVzdHMvYCBhbmQsIGlmIHRoZXkgY2hhbmdlIHdoYXQgcnVucyBpbiB0aGUgcG9kLCBhIHNjZW5hcmlvIGluIGBjaGFydHMvcGlob2xlL2NpL2AgKHNlZSBbVGVzdHNdKGh0dHBzOi8vZ2l0aHViLmNvbS9Nb0pvMjYwMC9waWhvbGUta3ViZXJuZXRlcy9ibG9iL21haW4vQ09OVFJJQlVUSU5HLm1kI3Rlc3RzKSkKLSBbeF0gVGl0bGUgb2YgdGhlIHB1bGwgcmVxdWVzdCBmb2xsb3dzIFtjb252ZW50aW9uYWwgY29tbWl0c10oaHR0cHM6Ly93d3cuY29udmVudGlvbmFsY29tbWl0cy5vcmcvZW4vdjEuMC4wLykKLSBbIF0gQWxsIGNvbW1pdHMgc2lnbmVkIG9mZiBhbmQgaW4gYWdyZWVtZW50IG9mIFtEZXZlbG9wZXIgQ2VydGlmaWNhdGUgb2YgT3JpZ2luIChEQ08pXShodHRwczovL2dpdGh1Yi5jb20vTW9KbzI2MDAvcGlob2xlLWt1YmVybmV0ZXMvYmxvYi9tYWluL0NPTlRSSUJVVElORy5tZCNzaWduLXlvdXItd29yayk="
+      NX_DAEMON: 'false'
+    steps:
+      - name: machine
+        run: df -h / || true; nproc; free -g || true
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: the tree to verify
+        run: |
+          git checkout --detach HEAD^
+          git update-ref "refs/remotes/origin/$FC_BASE_BRANCH" "$FC_BASE"
+          git symbolic-ref refs/remotes/origin/HEAD "refs/remotes/origin/$FC_BASE_BRANCH"
+          echo "tree $(git rev-parse 'HEAD^{tree}') on $(git merge-base HEAD "origin/$FC_BASE_BRANCH")"
+          git config --global user.name "$(git log -1 --format=%an)"
+          git config --global user.email "$(git log -1 --format=%ae)"
+          git fetch --quiet --force --tags https://github.com/MoJo2600/pihole-kubernetes || echo "upstream's tags could not be fetched"
+          mkdir -p "$RUNNER_TEMP/fc/res"
+          if [ -n "$FC_BODY" ]; then echo "$FC_BODY" | base64 -d > "$RUNNER_TEMP/fc/pr-body.md"; echo "PR_BODY_FILE=$RUNNER_TEMP/fc/pr-body.md" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/fc/run.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FC_NAME" | base64 -d > "$r/$i.name"
+          echo "$FC_CMD" | base64 -d > "$RUNNER_TEMP/fc/cmd-$i.sh"
+          echo "$ $(cat "$RUNNER_TEMP/fc/cmd-$i.sh")"
+          s=$(date +%s)
+          bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/$i.code"
+          if [ "$c" -ne 0 ]; then
+            echo "::warning::$(cat "$r/$i.name") failed (exit $c); running it once more"
+            bash "$RUNNER_TEMP/fc/cmd-$i.sh" 2>&1 | tee "$r/$i.rerun.out"
+            echo "${PIPESTATUS[0]}" > "$r/$i.rerun.code"
+          fi
+          echo $(( $(date +%s) - s )) > "$r/$i.seconds"
+          exit 0
+          FACTORY_EOF
+          cat > "$RUNNER_TEMP/fc/setup.sh" <<'FACTORY_EOF'
+          i=$1
+          r="$RUNNER_TEMP/fc/res"
+          echo "$FS_CMD" | base64 -d > "$RUNNER_TEMP/fc/setup-$i.sh"
+          unset FS_CMD
+          bash --noprofile --norc -eo pipefail "$RUNNER_TEMP/fc/setup-$i.sh" 2>&1 | tee "$r/setup-$i.out"
+          c=${PIPESTATUS[0]}
+          echo "$c" > "$r/setup-$i.code"
+          [ "$c" -eq 0 ] || echo "::warning::setup step failed (exit $c)"
+          exit 0
+          FACTORY_EOF
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+      - name: package managers
+        run: corepack enable || true
+      - name: "setup 1: Add Homebrew and Go bin to PATH"
+        id: setup0
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        env: {"FS_CMD":"aWYgWyAhIC14IC9ob21lL2xpbnV4YnJldy8ubGludXhicmV3L2Jpbi9icmV3IF07IHRoZW4gTk9OSU5URVJBQ1RJVkU9MSAvYmluL2Jhc2ggLWMgIiQoY3VybCAtZnNTTCBodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vSG9tZWJyZXcvaW5zdGFsbC9IRUFEL2luc3RhbGwuc2gpIjsgZmkKZWNobyAiL2hvbWUvbGludXhicmV3Ly5saW51eGJyZXcvYmluIiA+PiAiJEdJVEhVQl9QQVRIIgplY2hvICIkKGdvIGVudiBHT1BBVEgpL2JpbiIgPj4gIiRHSVRIVUJfUEFUSCI="}
+        shell: bash
+        run: bash "$RUNNER_TEMP/fc/setup.sh" 0
+      - name: "tracked files as committed (setup before)"
+        if: ${{ !cancelled() }}
+        run: git reset --hard --quiet
+      - name: "check 1: install"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: aW5zdGFsbA==
+          FC_CMD: YnJldyBpbnN0YWxsIGhlbG0gY2hhcnQtdGVzdGluZyAmJiBnbyBpbnN0YWxsIGdvbGFuZy5zdGFja3JveC5pby9rdWJlLWxpbnRlci9jbWQva3ViZS1saW50ZXJAbGF0ZXN0
+        run: bash "$RUNNER_TEMP/fc/run.sh" 0
+      - name: "setup 2: Set up Helm"
+        id: setup1
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        uses: "azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e"
+        with: {"version":"v3.17.1"}
+      - name: "setup 3: Set up Python"
+        id: setup2
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        uses: "actions/setup-python@v7"
+        with: {"python-version":"3.x","check-latest":"true"}
+      - name: "setup 4: Set up chart-testing"
+        id: setup3
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        uses: "helm/chart-testing-action@720270857a28afd41e2426521a7801db09e9b510"
+      - name: "setup 5: Install kubeconform"
+        id: setup4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        env: {"FS_CMD":"Y3VybCAtc1NMbyAvdG1wL2t1YmVjb25mb3JtLnRhci5neiBodHRwczovL2dpdGh1Yi5jb20veWFubmgva3ViZWNvbmZvcm0vcmVsZWFzZXMvZG93bmxvYWQvdjAuNi43L2t1YmVjb25mb3JtLWxpbnV4LWFtZDY0LnRhci5negp0YXIgLXh6ZiAvdG1wL2t1YmVjb25mb3JtLnRhci5neiAtQyAvdG1wIGt1YmVjb25mb3JtCnN1ZG8gbXYgL3RtcC9rdWJlY29uZm9ybSAvdXNyL2xvY2FsL2Jpbi9rdWJlY29uZm9ybQpybSAtZiAvdG1wL2t1YmVjb25mb3JtLnRhci5neg=="}
+        shell: bash
+        run: bash "$RUNNER_TEMP/fc/setup.sh" 4
+      - name: "tracked files as committed (setup after-install)"
+        if: ${{ !cancelled() }}
+        run: git reset --hard --quiet
+      - name: "check 2: lint-manifests"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: bGludC1tYW5pZmVzdHM=
+          FC_CMD: bWFrZSAtQyBjaGFydHMvcGlob2xlIGxpbnQtbWFuaWZlc3Rz
+        run: bash "$RUNNER_TEMP/fc/run.sh" 1
+      - name: "check 3: kubeconform"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: a3ViZWNvbmZvcm0=
+          FC_CMD: aGVsbSB0ZW1wbGF0ZSBwaWhvbGUgY2hhcnRzL3BpaG9sZSB8IGt1YmVjb25mb3JtIC1zdHJpY3QgLXN1bW1hcnkgLXNjaGVtYS1sb2NhdGlvbiBkZWZhdWx0IC1zY2hlbWEtbG9jYXRpb24gJ2h0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9kYXRyZWVpby9DUkRzLWNhdGFsb2cvbWFpbi97ey5Hcm91cH19L3t7LlJlc291cmNlS2luZH19X3t7LlJlc291cmNlQVBJVmVyc2lvbn19Lmpzb24n
+        run: bash "$RUNNER_TEMP/fc/run.sh" 2
+      - name: "check 4: ct-lint"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: Y3QtbGludA==
+          FC_CMD: Y3QgbGludCAtLWNoYXJ0cyBjaGFydHMvcGlob2xl
+        run: bash "$RUNNER_TEMP/fc/run.sh" 3
+      - name: "check 5: generate-documentation"
+        if: ${{ !cancelled() }}
+        timeout-minutes: 185
+        env:
+          FC_NAME: Z2VuZXJhdGUtZG9jdW1lbnRhdGlvbg==
+          FC_CMD: bWFrZSAtQyBjaGFydHMvcGlob2xlIGdlbmVyYXRlLWRvY3VtZW50YXRpb24=
+        run: bash "$RUNNER_TEMP/fc/run.sh" 4
+      - name: results
+        if: always()
+        run: |
+          df -h / || true
+          [ "${{ steps.setup1.outcome }}" = success ] && echo 0 > "$RUNNER_TEMP/fc/res/setup-1.code" || echo 1 > "$RUNNER_TEMP/fc/res/setup-1.code"
+          [ "${{ steps.setup2.outcome }}" = success ] && echo 0 > "$RUNNER_TEMP/fc/res/setup-2.code" || echo 1 > "$RUNNER_TEMP/fc/res/setup-2.code"
+          [ "${{ steps.setup3.outcome }}" = success ] && echo 0 > "$RUNNER_TEMP/fc/res/setup-3.code" || echo 1 > "$RUNNER_TEMP/fc/res/setup-3.code"
+          cd "$RUNNER_TEMP/fc/res" && for f in *.out; do [ -f "$f" ] && tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-checks-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fc/res
+          retention-days: 7
